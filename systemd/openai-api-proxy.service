@@ -1,0 +1,19 @@
+[Unit]
+Description=OpenAI-compatible model proxy
+After=network-online.target
+
+[Service]
+Type=simple
+ExecStart=%h/.local/lib/model-proxy/.venv/bin/python -m openai_api_proxy --config %h/.config/model-proxy/config.yaml
+WorkingDirectory=%h/.local/lib/model-proxy
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+UMask=0077
+
+[Install]
+WantedBy=default.target

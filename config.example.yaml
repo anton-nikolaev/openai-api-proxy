@@ -1,0 +1,24 @@
+listen:
+  host: 127.0.0.1
+  port: 8000
+
+upstream_url: https://upstream.example.invalid
+
+models:
+  # 1. AS IS: no target ID or overrides; the request model and body pass through.
+  - source_model_id: source/model-a
+
+  # 2. Rename: clients use target_model_id; upstream receives source_model_id.
+  - source_model_id: source/model-b
+    target_model_id: client/model-b
+
+  # 3. Add a request parameter without renaming the model.
+  - source_model_id: source/model-c
+    request_overrides:
+      temperature: 0.4
+
+  # 4. Combine model renaming and a request parameter.
+  - source_model_id: source/model-d
+    target_model_id: client/model-d
+    request_overrides:
+      temperature: 0.2

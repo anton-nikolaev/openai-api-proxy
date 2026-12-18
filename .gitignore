@@ -1,0 +1,21 @@
+__pycache__/
+*.py[cod]
+.venv/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# Runtime configuration and credentials must live outside the repository.
+config.yaml
+config.yml
+*.local.yaml
+*.local.yml
+*.private.yaml
+*.private.yml
+*.env
+*.yaml.secret
+*.yml.secret
+*.secret
+*.token
